@@ -93,15 +93,6 @@
     }
     .empty svg { color: var(--green); flex: none; }
     .sell p { color: var(--muted); margin-top: 10px; font-size: 15px; }
-    .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
-    .wechat {
-      color: var(--green);
-      font-size: 16px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      overflow-wrap: anywhere;
-      user-select: all;
-    }
     .action {
       display: inline-flex;
       align-items: center;
@@ -120,10 +111,6 @@
       text-decoration: none;
     }
     .action:hover { background: var(--brick-dark); }
-    .action.copy { background: var(--green-light); color: var(--green); }
-    .action.copy:hover { background: #dce6da; }
-    .action[hidden] { display: none; }
-    .sell .status { margin-top: 5px; min-height: 22px; color: var(--green); font-size: 13px; }
 
     @media (max-width: 620px) {
       .shell { width: calc(100% - 32px); }
@@ -145,9 +132,9 @@
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.7 4.7A1 1 0 0 1 5.6 4h12.8a1 1 0 0 1 .9.7L21 9v2a2 2 0 0 1-4 0 2 2 0 0 1-5 0 2 2 0 0 1-5 0 2 2 0 0 1-4 0Z"/><path d="M5 13v7h14v-7M9 20v-5h6v5M3 9h18"/></svg>
         小店
       </a>
-      <nav aria-label="二手商店">
+      <nav aria-label="小店导航">
         <a href="#listings">在售商品</a>
-        <a href="#consign">联系店主</a>
+        <a href="#consign">寄售说明</a>
       </nav>
     </div>
   </header>
@@ -162,9 +149,9 @@
           <h1 id="market-title">二手商店</h1>
           <p>大家都可以上架二手商品，成交后只收 <strong>5% 手续费</strong>。</p>
         </div>
-        <a class="action" href="#consign">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-7-7v14"/></svg>
-          我要寄售
+        <a class="action" href="archive.html">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 13.7-2.1-2.1a2 2 0 0 0-2.8 0L9.7 17M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="10" cy="8" r="2"/></svg>
+          收藏展示
         </a>
       </div>
       <figure class="banner">
@@ -183,47 +170,11 @@
       </section>
 
       <section class="sell" id="consign" aria-labelledby="consign-title">
-        <h2 id="consign-title">微信联系店主</h2>
-        <p>买家可加微信咨询。寄售请发商品实拍图、成色和期望价格。</p>
-        <div class="contact">
-          <span class="wechat" id="wechat-id">w1369280220</span>
-          <button class="action copy" id="copy-wechat" type="button" hidden>
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
-            复制微信号
-          </button>
-        </div>
-        <p class="status" id="copy-status" role="status"></p>
+        <h2 id="consign-title">二手寄售说明</h2>
+        <p>寄售仅限二手物品。请准备实拍照片，并注明物品成色、使用情况和期望价格。收藏展示中的物品不参与寄售。</p>
       </section>
     </div>
   </main>
 
-  <script>
-    const copyButton = document.getElementById('copy-wechat');
-    const wechatId = document.getElementById('wechat-id');
-    const copyStatus = document.getElementById('copy-status');
-
-    copyButton.hidden = false;
-    copyButton.addEventListener('click', async () => {
-      let copied = false;
-      try {
-        await navigator.clipboard.writeText(wechatId.textContent.trim());
-        copied = true;
-      } catch {
-        const selection = window.getSelection();
-        if (selection) {
-          const range = document.createRange();
-          range.selectNodeContents(wechatId);
-          selection.removeAllRanges();
-          selection.addRange(range);
-          try {
-            copied = document.execCommand('copy');
-          } catch {
-            // Keep the ID selected for manual copy.
-          }
-        }
-      }
-      copyStatus.textContent = copied ? '微信号已复制' : '请长按微信号复制';
-    });
-  </script>
 </body>
 </html>

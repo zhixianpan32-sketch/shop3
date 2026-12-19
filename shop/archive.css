@@ -1,0 +1,162 @@
+:root {
+  color-scheme: light;
+  --paper: #faf8f4;
+  --ink: #242822;
+  --muted: #586257;
+  --line: #d8ddd6;
+  --brick: #903c29;
+  --green: #325644;
+  --mat: #edf0ed;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+  letter-spacing: 0;
+}
+h1, h2, p { margin: 0; }
+button, input { color: inherit; font: inherit; background: none; border: 0; padding: 0; }
+button { cursor: pointer; }
+button:disabled { visibility: hidden; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.shell { width: min(100% - 48px, 1080px); margin: auto; }
+header { border-bottom: 1px solid var(--line); }
+.bar, .back, .intro, .tools, .summary, .controls { display: flex; align-items: center; justify-content: space-between; }
+.bar { min-height: 60px; font-size: 14px; color: var(--muted); }
+.back { min-height: 44px; gap: 8px; font-weight: 650; color: var(--green); text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.intro { padding-block: 34px 28px; gap: 16px; }
+h1 { font-size: 40px; line-height: 1.25; }
+.intro p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+.warning { border-left: 3px solid var(--brick); padding-left: 14px; }
+.warning strong { display: block; font-size: 17px; }
+.warning span { color: var(--muted); font-size: 14px; }
+.tools { gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+#filters { display: flex; font-size: 15px; gap: 4px; }
+#filters button { padding: 0 16px; min-height: 44px; border-radius: 4px; font-weight: 600; }
+#filters button:hover { background: #e6ece5; }
+#filters [aria-pressed=true], #filters [aria-pressed=true]:hover { background: var(--green); color: white; }
+.search {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid #b8c0b7;
+  border-radius: 4px;
+  padding: 0 12px;
+  color: var(--muted);
+  background: white;
+}
+.search:focus-within { outline: 2px solid var(--green); }
+.search input { min-width: 0; width: 184px; height: 40px; outline: none; color: var(--ink); }
+.summary { color: var(--muted); font-size: 13px; padding: 13px 0 18px; }
+#count { font-weight: 650; color: var(--ink); }
+#gallery { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 32px 18px; }
+.tile { min-width: 0; text-align: left; align-self: start; cursor: zoom-in; }
+.tile span { display: block; }
+.mat {
+  position: relative;
+  aspect-ratio: 1 / 1.1;
+  background: var(--mat);
+  border: 1px solid #e1e6df;
+  border-radius: 4px;
+}
+.mat img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 79%;
+  height: 75%;
+  object-fit: contain;
+}
+.tile:hover .mat, .tile:focus-visible .mat { border-color: var(--green); }
+.tile .label { font-size: 15px; font-weight: 650; margin: 11px 0 4px; overflow-wrap: anywhere; }
+.tile .note { font-size: 13px; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+.meta {
+  color: var(--muted);
+  position: absolute;
+  top: 7px;
+  left: 10px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.empty { text-align: center; padding: 64px 0; }
+#reset { color: var(--green); text-decoration: underline; min-height: 44px; }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 17px 0 32px; color: var(--muted); font-size: 13px; }
+
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  width: min(660px, 94%);
+  max-width: none;
+  max-height: 95vh;
+  max-height: 95dvh;
+  background: var(--paper);
+  color: var(--ink);
+}
+dialog::backdrop { background: rgb(21 26 24 / 78%); }
+.controls { padding: 2px 8px 2px 18px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+dialog button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+dialog button:hover { background: #e1e6df; }
+.photo {
+  background: var(--mat);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: min(64vh, 640px);
+  height: clamp(130px, 95dvh - 212px, 640px);
+  padding: 14px;
+  touch-action: pan-y pinch-zoom;
+}
+.photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.caption { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; padding: 14px 8px; text-align: center; }
+h2 { font-size: 18px; overflow-wrap: anywhere; }
+#detail { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.health { font-size: 13px; text-align: center; padding: 10px; border-top: 1px solid var(--line); }
+@media (max-width: 950px) {
+  #gallery { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #filters button { padding: 0 11px; }
+}
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 32px); }
+  #gallery { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 12px; }
+  .tools { flex-direction: column-reverse; align-items: stretch; gap: 9px; padding-bottom: 8px; }
+  .search input { width: 100%; }
+  #filters { justify-content: space-between; gap: 0; }
+  #filters button { padding: 0 4px; flex: auto; font-size: 14px; }
+  .intro { padding-block: 20px; }
+  h1 { font-size: 32px; }
+}
+@media (max-width: 560px) {
+  .bar { min-height: 50px; }
+  .intro { flex-direction: column; align-items: stretch; gap: 14px; padding-bottom: 16px; }
+  .intro p { margin-top: 5px; font-size: 14px; }
+  .warning { padding-left: 8px; display: flex; align-items: baseline; gap: 3px 9px; flex-wrap: wrap; }
+  .warning strong { font-size: 14px; }
+  .warning span { font-size: 12px; }
+  .summary { padding-block: 10px 13px; font-size: 12px; }
+  #gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .meta { top: 4px; left: 6px; }
+  .mat img { height: 69%; }
+  .tile .label { font-size: 14px; margin: 8px 0 2px; }
+  .tile .note { font-size: 12px; }
+  h2 { font-size: 16px; }
+  #detail { font-size: 13px; }
+}
+@media (max-width: 350px) {
+  #filters button { font-size: 13px; padding: 0 2px; }
+}
